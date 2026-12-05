@@ -1,7 +1,7 @@
 {
   "name": "lens-film-card",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Lens · FilmCard: design tokens pipeline (W3C → Style Dictionary → CSS / Tailwind) і Storybook-style playground. ЛР 21, Design-to-Code.",
   "type": "module",
   "scripts": {
