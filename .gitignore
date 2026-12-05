@@ -4,3 +4,4 @@ dist
 .DS_Store
 tests/screens
 tests/results*/*.png
+*.tsbuildinfo
