@@ -11,6 +11,9 @@
 - Семантичний `color-status-alert`: `{color.red.700}` → `{color.red.800}`. Каскадом оновлюються `film-card-tag-alert-text`, `film-card-tag-alert-border` і кнопка «Сповістити мене».
 - Контраст тексту тегу «Немає в підписках» на `color-status-alert-bg`: **6.1:1 → 7.7:1** (WCAG AAA ≥ 7:1).
 
+### Fixed
+- Бейдж платформи по центру постера, як у Figma (`left-1/2 -translate-x-1/2`); раніше був притиснутий ліворуч.
+
 ### Compatibility
 - `FilmCardProps` без змін — Breaking Changes немає.
 - Ризик каскаду: `color-status-alert` використовують і екрани ЛР 20 — перевірено в Figma, контраст там теж зріс.
