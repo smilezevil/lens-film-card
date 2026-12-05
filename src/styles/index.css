@@ -1,0 +1,7 @@
+@import './tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { background: var(--color-surface-page); color: var(--color-text-primary); }
+body { margin: 0; font-family: 'DM Sans', system-ui, sans-serif; }
