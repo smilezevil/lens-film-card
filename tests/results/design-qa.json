@@ -1,0 +1,49 @@
+{
+  "url": "http://localhost:4173",
+  "date": "2026-12-05T13:48:06.050Z",
+  "results": [
+    {
+      "id": "LENS-DQA-01",
+      "dim": "Tokens & Visual Fidelity",
+      "expected": "Computed-кольори = токени: --film-card-cta-bg → var(--color-accent) → #C99A48 (rgb(201, 154, 72)); фон, рамка, тег — з --film-card-*",
+      "actual": "cta rgb(201, 154, 72) (токен rgb(201, 154, 72)), bg rgb(255, 255, 255), border rgb(224, 223, 218); --film-card-cta-bg = #C99A48",
+      "status": "Pass"
+    },
+    {
+      "id": "LENS-DQA-02",
+      "dim": "Layout & Box Model",
+      "expected": "padding 12, gap 12, radius 12, постер 64×96, radius CTA 8, бейдж платформи в 1 рядок (у Figma 20 px), похибка ≤ 1 px",
+      "actual": "padding 12px, gap 12px, radius 12px, постер 64×96, CTA radius 8px, бейдж платформи 19 px",
+      "status": "Pass"
+    },
+    {
+      "id": "LENS-DQA-03",
+      "dim": "States & Variants",
+      "expected": "included → «У твоїй підписці» + «Дивитися»; rent → «Оренда · 99 грн» + «Орендувати · 99 грн»; unavailable → «Немає в підписках» + «Сповістити мене»; loading → aria-busy, без кнопок; isDisabled → disabled + bg --film-card-cta-disabled-bg",
+      "actual": "included «У твоїй підписці»/«Дивитися»; rent «Оренда · 99 грн»/«Орендувати · 99 грн»; unavailable «Немає в підписках»/«Сповістити мене»; loading aria-busy=true; disabled=true (rgb(180, 178, 169))",
+      "status": "Pass"
+    },
+    {
+      "id": "LENS-DQA-04",
+      "dim": "Interactive Behavior & Callbacks",
+      "expected": "Actions Log: onRent(\"past-lives\", 99) → onWatchedChange(…, true) → onNotifyChange(\"perfect-days\", true); disabled CTA не викликає колбек; price 0 → «Дивитися безкоштовно»; rent без ціни → unavailable",
+      "actual": "log: onRent(\"past-lives\", 99) → onWatchedChange(\"past-lives\", true) → onNotifyChange(\"perfect-days\", true); aria-pressed=true; price 0 → «Дивитися безкоштовно»; без ціни → unavailable",
+      "status": "Pass"
+    },
+    {
+      "id": "LENS-DQA-05",
+      "dim": "Responsive & Overflow",
+      "expected": "На 1200 / 960 / 720 / 448 / 288 px немає горизонтального скролу; назва 80+ символів — максимум 2 рядки (line-clamp-2)",
+      "actual": "1200: ok, 2 рядк.; 960: ok, 2 рядк.; 720: ok, 2 рядк.; 448: ok, 2 рядк.; 288: ok, 2 рядк.",
+      "status": "Pass"
+    },
+    {
+      "id": "LENS-DQA-06",
+      "dim": "Accessibility & Hit Areas",
+      "expected": "Зона натискання CTA і бейджа «переглянуто» ≥ 44×44 px на робочому полі ≤ 720 px; Tab → кільце 2 px --film-card-focus-ring (#A87B2E); aria-live=\"polite\" для зміни статусу",
+      "actual": "CTA hit 121×45, бейдж hit 44×45; фокус-кільце є; aria-live є",
+      "status": "Pass"
+    }
+  ],
+  "errors": []
+}
