@@ -5,6 +5,14 @@ import type { FilmCardProps } from './FilmCard.types';
 const ring =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-film-card-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-film-card-bg';
 
+// BUG-01: невидима зона натискання 44×44 без зміни вигляду (після DQA-06)
+// Псевдоелемент рахується від padding-box, тому для кнопок з рамкою 1 px додаємо ще 1 px.
+const hit44y = "relative after:absolute after:inset-x-0 after:-inset-y-2 after:content-['']"; // 28 → 44
+const hit44yBordered = "relative after:absolute after:inset-x-0 after:-inset-y-[9px] after:content-['']"; // 26 + 2·9 = 44
+const hit44 = "after:absolute after:-inset-[13px] after:content-['']"; // бейдж 18 + 2·13 = 44; елемент уже absolute
+
+const initials = (t: string) => t.split(/[\s:—-]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('');
+
 export const formatPrice = (price: number) => (price === 0 ? 'Безкоштовно' : `${price} грн`);
 const clampRating = (r: number) => Math.max(0, Math.min(5, Math.round(Number.isFinite(r) ? r : 0)));
 
@@ -15,12 +23,12 @@ function Poster({ title, posterUrl, platform, showPlatform }: { title: string; p
       {posterUrl && !failed ? (
         <img src={posterUrl} alt="" className="h-full w-full object-cover" onError={() => setFailed(true)} />
       ) : (
-        <span className="grid h-full w-full place-items-center p-2xs text-center font-display text-caption uppercase leading-tight text-text-on-inverse [overflow-wrap:anywhere]">
-          {title.split(':')[0]}
+        <span className="grid h-full w-full place-items-center font-display text-heading uppercase text-text-on-inverse">
+          {initials(title)}
         </span>
       )}
       {showPlatform && platform && (
-        <span className="absolute bottom-2xs left-2xs rounded-sm bg-surface-hero px-2xs py-2xs text-caption font-semibold leading-none text-text-on-inverse">
+        <span className="absolute bottom-2xs left-2xs max-w-[calc(100%-4px)] overflow-hidden text-ellipsis whitespace-nowrap rounded-sm bg-surface-hero px-2xs py-2xs text-caption font-semibold leading-none tracking-tight text-text-on-inverse">
           {platform}
         </span>
       )}
@@ -114,7 +122,7 @@ export function FilmCard({
             aria-pressed={isWatched}
             aria-label={isWatched ? `Зняти позначку «переглянуто» з «${safeTitle}»` : `Позначити «${safeTitle}» як переглянутий`}
             onClick={() => onWatchedChange?.(id, !isWatched)}
-            className={`absolute right-2xs top-2xs grid h-5 w-5 place-items-center rounded-pill border ${ring} ${
+            className={`absolute right-2xs top-2xs grid h-5 w-5 place-items-center rounded-pill border ${hit44} ${ring} ${
               isWatched ? 'border-accent bg-accent text-on-accent' : 'border-text-secondary bg-surface-card'
             }`}
           >
@@ -151,7 +159,7 @@ export function FilmCard({
             </span>
           </div>
 
-          <div data-part="footer" className="flex items-center justify-between pt-2xs @[800px]:flex-col @[800px]:items-end @[800px]:gap-sm @[800px]:pt-0">
+          <div data-part="footer" className="flex flex-col items-stretch gap-sm pt-2xs @[360px]:flex-row @[360px]:flex-wrap @[360px]:items-center @[360px]:justify-between @[800px]:flex-col @[800px]:flex-nowrap @[800px]:items-end @[800px]:pt-0">
             <Rating value={rating} />
             {view === 'unavailable' ? (
               <button
@@ -159,7 +167,7 @@ export function FilmCard({
                 data-part="cta"
                 aria-pressed={isNotifyOn}
                 onClick={() => onNotifyChange?.(id, !isNotifyOn)}
-                className={`inline-flex h-7 items-center gap-sm whitespace-nowrap rounded-film-card-cta border border-film-card-tag-alert-border bg-surface-card px-md text-film-card-meta font-medium text-film-card-tag-alert-text ${ring}`}
+                className={`inline-flex h-7 items-center justify-center gap-sm whitespace-nowrap rounded-film-card-cta border border-film-card-tag-alert-border bg-surface-card px-md text-film-card-meta font-medium text-film-card-tag-alert-text ${hit44yBordered} ${ring}`}
               >
                 {isNotifyOn ? <BellRing size={14} aria-hidden="true" /> : <Bell size={14} aria-hidden="true" />}
                 {isNotifyOn ? 'Сповіщення увімкнено' : 'Сповістити мене'}
@@ -171,7 +179,7 @@ export function FilmCard({
                 disabled={isDisabled}
                 onClick={() => (view === 'rent' ? onRent?.(id, safePrice!) : onWatch?.(id))}
                 aria-label={view === 'rent' ? `Орендувати «${safeTitle}» за ${formatPrice(safePrice!)}` : `Дивитися «${safeTitle}»${platform ? ` на ${platform}` : ''}`}
-                className={`inline-flex h-7 items-center gap-sm whitespace-nowrap rounded-film-card-cta px-md text-film-card-meta font-medium text-film-card-cta-text ${ring} ${
+                className={`inline-flex h-7 items-center justify-center gap-sm whitespace-nowrap rounded-film-card-cta px-md text-film-card-meta font-medium text-film-card-cta-text ${hit44y} ${ring} ${
                   isDisabled ? 'cursor-not-allowed bg-film-card-cta-disabled-bg' : 'bg-film-card-cta-bg'
                 }`}
               >
