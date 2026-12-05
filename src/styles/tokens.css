@@ -24,6 +24,7 @@
   --color-red-50: #FBEAEA;
   --color-red-500: #C73D3D;
   --color-red-700: #A32D2D;
+  --color-red-800: #8A2424;
   --space-50: 2px;
   --space-100: 4px;
   --space-150: 6px;
@@ -68,7 +69,7 @@
   --color-status-success: var(--color-green-400); /* #97C459 */
   --color-status-rent-bg: var(--color-neutral-100); /* #F0EFEA */
   --color-status-rent-text: var(--color-neutral-600); /* #555553 */
-  --color-status-alert: var(--color-red-700); /* #A32D2D */
+  --color-status-alert: var(--color-red-800); /* #8A2424 */
   --color-status-alert-bg: var(--color-red-50); /* #FBEAEA */
   --color-disabled: var(--color-neutral-300); /* #B4B2A9 */
   --color-focus-ring: var(--color-gold-600); /* #A87B2E */
@@ -116,8 +117,8 @@
   --film-card-tag-rent-border: var(--color-border); /* #E0DFDA */
   --film-card-tag-rent-text: var(--color-status-rent-text); /* #555553 */
   --film-card-tag-alert-bg: var(--color-status-alert-bg); /* #FBEAEA */
-  --film-card-tag-alert-border: var(--color-status-alert); /* #A32D2D */
-  --film-card-tag-alert-text: var(--color-status-alert); /* #A32D2D */
+  --film-card-tag-alert-border: var(--color-status-alert); /* #8A2424 */
+  --film-card-tag-alert-text: var(--color-status-alert); /* #8A2424 */
   --film-card-cta-bg: var(--color-accent); /* #C99A48 */
   --film-card-cta-text: var(--color-on-accent); /* #111110 */
   --film-card-cta-radius: var(--radius-md); /* 8px */

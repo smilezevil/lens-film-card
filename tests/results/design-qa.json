@@ -1,12 +1,12 @@
 {
   "url": "http://localhost:4173",
-  "date": "2026-12-05T13:48:06.050Z",
+  "date": "2026-12-05T13:48:46.399Z",
   "results": [
     {
       "id": "LENS-DQA-01",
       "dim": "Tokens & Visual Fidelity",
-      "expected": "Computed-кольори = токени: --film-card-cta-bg → var(--color-accent) → #C99A48 (rgb(201, 154, 72)); фон, рамка, тег — з --film-card-*",
-      "actual": "cta rgb(201, 154, 72) (токен rgb(201, 154, 72)), bg rgb(255, 255, 255), border rgb(224, 223, 218); --film-card-cta-bg = #C99A48",
+      "expected": "Computed-кольори = токени: --film-card-cta-bg → var(--color-accent) → #C99A48 (rgb(201, 154, 72)); фон, рамка, тег — з --film-card-*; контраст alert-тегу ≥ 4.5:1",
+      "actual": "cta rgb(201, 154, 72) (токен rgb(201, 154, 72)), bg rgb(255, 255, 255), border rgb(224, 223, 218); --film-card-cta-bg = #C99A48; контраст alert-тегу 7.7:1",
       "status": "Pass"
     },
     {

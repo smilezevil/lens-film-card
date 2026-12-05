@@ -43,10 +43,19 @@ await stand(448);
       chain: root.getPropertyValue('--film-card-cta-bg').trim(),
     };
   });
-  const ok = ['cardBg', 'cardBorder', 'ctaBg', 'tagText'].every((k) => r[k][0] === r[k][1]);
+  await story('Unavailable (Alert)');
+  const alert = await page.evaluate(() => {
+    const tag = document.querySelector('[data-qa="stand-frame"] [data-part="status-tag"]');
+    const rgb = (s) => s.match(/\d+/g).slice(0, 3).map(Number);
+    const lum = ([r, g, b]) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const [a, b] = [lum(rgb(getComputedStyle(tag).color)), lum(rgb(getComputedStyle(tag).backgroundColor))];
+    return Math.round(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)) * 10) / 10;
+  });
+  await story('Rent');
+  const ok = ['cardBg', 'cardBorder', 'ctaBg', 'tagText'].every((k) => r[k][0] === r[k][1]) && alert >= 4.5;
   record('LENS-DQA-01', 'Tokens & Visual Fidelity',
-    'Computed-кольори = токени: --film-card-cta-bg → var(--color-accent) → #C99A48 (rgb(201, 154, 72)); фон, рамка, тег — з --film-card-*',
-    `cta ${r.ctaBg[0]} (токен ${r.ctaBg[1]}), bg ${r.cardBg[0]}, border ${r.cardBorder[0]}; --film-card-cta-bg = ${r.chain}`, ok);
+    'Computed-кольори = токени: --film-card-cta-bg → var(--color-accent) → #C99A48 (rgb(201, 154, 72)); фон, рамка, тег — з --film-card-*; контраст alert-тегу ≥ 4.5:1',
+    `cta ${r.ctaBg[0]} (токен ${r.ctaBg[1]}), bg ${r.cardBg[0]}, border ${r.cardBorder[0]}; --film-card-cta-bg = ${r.chain}; контраст alert-тегу ${alert}:1`, ok);
 }
 
 // ── LENS-DQA-02 · Layout & Box Model ──────────────────────────────────
