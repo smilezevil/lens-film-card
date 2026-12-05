@@ -28,7 +28,7 @@ function Poster({ title, posterUrl, platform, showPlatform }: { title: string; p
         </span>
       )}
       {showPlatform && platform && (
-        <span className="absolute bottom-2xs left-2xs max-w-[calc(100%-4px)] overflow-hidden text-ellipsis whitespace-nowrap rounded-sm bg-surface-hero px-2xs py-2xs text-caption font-semibold leading-none tracking-tight text-text-on-inverse">
+        <span className="absolute bottom-2xs left-1/2 max-w-[calc(100%-4px)] -translate-x-1/2 overflow-hidden text-ellipsis whitespace-nowrap rounded-sm bg-surface-hero px-2xs py-2xs text-caption font-semibold leading-none tracking-tight text-text-on-inverse">
           {platform}
         </span>
       )}
