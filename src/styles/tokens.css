@@ -1,0 +1,130 @@
+/* Згенеровано з tokens/tokens.json (Style Dictionary). Не редагувати вручну. */
+:root {
+  /* 1 · Primitive */
+  --color-neutral-0: #FFFFFF;
+  --color-neutral-50: #F8F8F6;
+  --color-neutral-100: #F0EFEA;
+  --color-neutral-200: #E0DFDA;
+  --color-neutral-300: #B4B2A9;
+  --color-neutral-400: #888780;
+  --color-neutral-500: #6B6A66;
+  --color-neutral-600: #555553;
+  --color-neutral-800: #2C2C2A;
+  --color-neutral-900: #111110;
+  --color-neutral-1000: #000000;
+  --color-gold-100: #F5E8CC;
+  --color-gold-200: #E5CFA0;
+  --color-gold-500: #C99A48;
+  --color-gold-600: #A87B2E;
+  --color-green-100: #EAF3DE;
+  --color-green-200: #C0DD97;
+  --color-green-400: #97C459;
+  --color-green-700: #3B6D11;
+  --color-green-800: #27500A;
+  --color-red-50: #FBEAEA;
+  --color-red-500: #C73D3D;
+  --color-red-700: #A32D2D;
+  --space-50: 2px;
+  --space-100: 4px;
+  --space-150: 6px;
+  --space-200: 8px;
+  --space-300: 12px;
+  --space-400: 16px;
+  --space-500: 20px;
+  --space-600: 24px;
+  --radius-100: 6px;
+  --radius-200: 8px;
+  --radius-300: 12px;
+  --radius-400: 16px;
+  --radius-500: 20px;
+  --radius-full: 999px;
+  --font-size-100: 11px;
+  --font-size-200: 12px;
+  --font-size-300: 13px;
+  --font-size-400: 15px;
+  --font-size-600: 20px;
+
+  /* 2 · Semantic */
+  --color-surface-page: var(--color-neutral-50); /* #F8F8F6 */
+  --color-surface-card: var(--color-neutral-0); /* #FFFFFF */
+  --color-surface-muted: var(--color-neutral-100); /* #F0EFEA */
+  --color-surface-hero: var(--color-neutral-900); /* #111110 */
+  --color-surface-inverse: var(--color-neutral-800); /* #2C2C2A */
+  --color-border: var(--color-neutral-200); /* #E0DFDA */
+  --color-text-primary: var(--color-neutral-900); /* #111110 */
+  --color-text-secondary: var(--color-neutral-600); /* #555553 */
+  --color-text-tertiary: var(--color-neutral-500); /* #6B6A66 */
+  --color-text-on-inverse: var(--color-neutral-0); /* #FFFFFF */
+  --color-icon-muted: var(--color-neutral-400); /* #888780 */
+  --color-accent: var(--color-gold-500); /* #C99A48 */
+  --color-accent-strong: var(--color-gold-600); /* #A87B2E */
+  --color-accent-subtle: var(--color-gold-100); /* #F5E8CC */
+  --color-accent-border: var(--color-gold-200); /* #E5CFA0 */
+  --color-on-accent: var(--color-neutral-900); /* #111110 */
+  --color-status-included-bg: var(--color-green-100); /* #EAF3DE */
+  --color-status-included-border: var(--color-green-200); /* #C0DD97 */
+  --color-status-included-text: var(--color-green-800); /* #27500A */
+  --color-status-included-icon: var(--color-green-700); /* #3B6D11 */
+  --color-status-success: var(--color-green-400); /* #97C459 */
+  --color-status-rent-bg: var(--color-neutral-100); /* #F0EFEA */
+  --color-status-rent-text: var(--color-neutral-600); /* #555553 */
+  --color-status-alert: var(--color-red-700); /* #A32D2D */
+  --color-status-alert-bg: var(--color-red-50); /* #FBEAEA */
+  --color-disabled: var(--color-neutral-300); /* #B4B2A9 */
+  --color-focus-ring: var(--color-gold-600); /* #A87B2E */
+  --color-overlay: var(--color-neutral-900); /* #111110 */
+  --color-icon-system: var(--color-neutral-1000); /* #000000 */
+  --color-status-error: var(--color-red-500); /* #C73D3D */
+  --spacing-3xs: var(--space-50); /* 2px */
+  --spacing-2xs: var(--space-100); /* 4px */
+  --spacing-xs: var(--space-150); /* 6px */
+  --spacing-sm: var(--space-200); /* 8px */
+  --spacing-md: var(--space-300); /* 12px */
+  --spacing-lg: var(--space-400); /* 16px */
+  --spacing-xl: var(--space-500); /* 20px */
+  --spacing-2xl: var(--space-600); /* 24px */
+  --radius-sm: var(--radius-100); /* 6px */
+  --radius-md: var(--radius-200); /* 8px */
+  --radius-lg: var(--radius-300); /* 12px */
+  --radius-pill: var(--radius-full); /* 999px */
+  --radius-xl: var(--radius-400); /* 16px */
+  --radius-2xl: var(--radius-500); /* 20px */
+  --font-size-caption: var(--font-size-100); /* 11px */
+  --font-size-meta: var(--font-size-200); /* 12px */
+  --font-size-label: var(--font-size-300); /* 13px */
+  --font-size-title: var(--font-size-400); /* 15px */
+  --font-size-heading: var(--font-size-600); /* 20px */
+
+  /* 3 · Component · FilmCard */
+  --film-card-bg: var(--color-surface-card); /* #FFFFFF */
+  --film-card-border: var(--color-border); /* #E0DFDA */
+  --film-card-radius: var(--radius-lg); /* 12px */
+  --film-card-padding: var(--spacing-md); /* 12px */
+  --film-card-gap: var(--spacing-md); /* 12px */
+  --film-card-info-gap: var(--spacing-2xs); /* 4px */
+  --film-card-poster-bg: var(--color-surface-inverse); /* #2C2C2A */
+  --film-card-poster-radius: var(--radius-md); /* 8px */
+  --film-card-title-color: var(--color-text-primary); /* #111110 */
+  --film-card-title-size: var(--font-size-title); /* 15px */
+  --film-card-meta-color: var(--color-text-tertiary); /* #6B6A66 */
+  --film-card-meta-size: var(--font-size-meta); /* 12px */
+  --film-card-tag-size: var(--font-size-caption); /* 11px */
+  --film-card-tag-included-bg: var(--color-status-included-bg); /* #EAF3DE */
+  --film-card-tag-included-border: var(--color-status-included-border); /* #C0DD97 */
+  --film-card-tag-included-text: var(--color-status-included-text); /* #27500A */
+  --film-card-tag-rent-bg: var(--color-status-rent-bg); /* #F0EFEA */
+  --film-card-tag-rent-border: var(--color-border); /* #E0DFDA */
+  --film-card-tag-rent-text: var(--color-status-rent-text); /* #555553 */
+  --film-card-tag-alert-bg: var(--color-status-alert-bg); /* #FBEAEA */
+  --film-card-tag-alert-border: var(--color-status-alert); /* #A32D2D */
+  --film-card-tag-alert-text: var(--color-status-alert); /* #A32D2D */
+  --film-card-cta-bg: var(--color-accent); /* #C99A48 */
+  --film-card-cta-text: var(--color-on-accent); /* #111110 */
+  --film-card-cta-radius: var(--radius-md); /* 8px */
+  --film-card-cta-disabled-bg: var(--color-disabled); /* #B4B2A9 */
+  --film-card-rating-on: var(--color-accent); /* #C99A48 */
+  --film-card-rating-off: var(--color-border); /* #E0DFDA */
+  --film-card-rating-gap: var(--spacing-3xs); /* 2px */
+  --film-card-focus-ring: var(--color-focus-ring); /* #A87B2E */
+  --film-card-skeleton: var(--color-surface-muted); /* #F0EFEA */
+}
