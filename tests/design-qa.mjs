@@ -59,9 +59,9 @@ await stand(448);
     const cta = getComputedStyle(art.querySelector('[data-part="cta"]'));
     return { pad: cs.paddingTop, gap: cs.columnGap, radius: cs.borderTopLeftRadius, poster: `${Math.round(poster.width)}×${Math.round(poster.height)}`, badgeH: Math.round(badge.height), ctaRadius: cta.borderTopLeftRadius };
   });
-  const ok = px(r.pad) === 12 && px(r.gap) === 12 && px(r.radius) === 12 && r.poster === '64×96' && px(r.ctaRadius) === 8 && r.badgeH <= 19;
+  const ok = px(r.pad) === 12 && px(r.gap) === 12 && px(r.radius) === 12 && r.poster === '64×96' && px(r.ctaRadius) === 8 && r.badgeH >= 19 && r.badgeH <= 21;
   record('LENS-DQA-02', 'Layout & Box Model',
-    'padding 12, gap 12, radius 12, постер 64×96, radius CTA 8, бейдж платформи в 1 рядок (висота ≤ 19 px), похибка ≤ 1 px',
+    'padding 12, gap 12, radius 12, постер 64×96, radius CTA 8, бейдж платформи в 1 рядок (у Figma 20 px), похибка ≤ 1 px',
     `padding ${r.pad}, gap ${r.gap}, radius ${r.radius}, постер ${r.poster}, CTA radius ${r.ctaRadius}, бейдж платформи ${r.badgeH} px`, ok);
 }
 
@@ -138,13 +138,13 @@ await stand(448);
   await stand(720);
   const hit = await page.evaluate(() => {
     const a = document.querySelector('[data-qa="stand-frame"] article');
+    // Реальна зона натискання: від центру в 4 боки, поки elementFromPoint повертає цей елемент
     const probe = (el) => {
       const b = el.getBoundingClientRect();
-      const cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+      const cx = Math.floor(b.x + b.width / 2), cy = Math.floor(b.y + b.height / 2);
       const hits = (x, y) => { const e = document.elementFromPoint(x, y); return !!e && (e === el || el.contains(e)); };
-      let h = 0; for (let d = 0; d <= 30; d++) { if (hits(cx, cy - d) && hits(cx, cy + d)) h = 2 * d + 1; else break; }
-      let w = 0; for (let d = 0; d <= 30; d++) { if (hits(cx - d, cy) && hits(cx + d, cy)) w = 2 * d + 1; else break; }
-      return { w: Math.min(w, Math.round(b.width) > 44 ? Math.round(b.width) : w), h };
+      const reach = (dx, dy) => { let d = 0; while (d < 60 && hits(cx + dx * (d + 1), cy + dy * (d + 1))) d++; return d; };
+      return { w: reach(-1, 0) + reach(1, 0) + 1, h: reach(0, -1) + reach(0, 1) + 1 };
     };
     return { cta: probe(a.querySelector('[data-part="cta"]')), watched: probe(a.querySelector('[data-part="watched"]')), live: !!a.querySelector('[aria-live="polite"]') };
   });
