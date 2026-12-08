@@ -4,7 +4,7 @@
 
 ЛР 21 «Design-to-Code та Design Engineering» · курс «UX-проєктування та основи продуктового дизайну».
 
-- **Playground (StackBlitz):** `https://stackblitz.com/github/OWNER/lens-film-card`
+- **Playground (StackBlitz):** `https://stackblitz.com/github/smilezevil/lens-film-card`
 - **Figma:** [секція «лаба 21»](https://www.figma.com/design/vMTe9k7OVKYdHFpn7ZfrmM?node-id=453-14385)
 
 ## Запуск
